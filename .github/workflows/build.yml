@@ -1,0 +1,33 @@
+
+name: Build Bloxstrap dylib
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Theos
+        uses: Randomblock1/theos-action@v1
+
+      - name: Build
+        run: make clean package
+
+      - name: Collect dylib
+        run: |
+          mkdir -p dist
+          find . -type f -name "Bloxstrap.dylib" \
+            -exec cp {} dist/ \;
+          test -f dist/Bloxstrap.dylib
+
+      - name: Upload dylib
+        uses: actions/upload-artifact@v4
+        with:
+          name: Bloxstrap-dylib
+          path: dist/Bloxstrap.dylib
