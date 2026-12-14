@@ -1,0 +1,9 @@
+Package: com.bloxstrap.ios
+Name: Bloxstrap iOS
+Version: 0.1.0
+Architecture: iphoneos-arm
+Description: Floating translucent Roblox configuration UI prototype.
+Maintainer: Local
+Author: Local
+Section: Tweaks
+Depends: mobilesubstrate
